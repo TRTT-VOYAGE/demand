@@ -18,6 +18,10 @@ import { UpdateObject } from '@pyro/db/db-update-object';
 import { first, switchMap, map } from 'rxjs/operators';
 import IPagingOptions from '@modules/server.common/interfaces/IPagingOptions';
 import { stripProtectedFields } from '../stripProtectedFields';
+import {
+	toExistedProductsIds,
+	toProductsFindFilter,
+} from './productsFindInput';
 
 /** `updateObject` without the protected fields, `$` operators, `_id` and `id`. */
 function productUpdate(
@@ -64,10 +68,12 @@ export class ProductsService extends DBService<Product>
 			sortObj[pagingOptions.sort.field] = pagingOptions.sort.sortBy;
 		}
 
+		// socket.io passes the caller's JSON as it is: the ProductsFindInput
+		// fields with plain values only, and the excluded ids as strings
 		return this.Model.find({
-			...findInput,
+			...toProductsFindFilter(findInput),
 			isDeleted: { $eq: false },
-			_id: { $nin: existedProductsIds },
+			_id: { $nin: toExistedProductsIds(existedProductsIds) },
 		})
 			.sort(sortObj)
 			.skip(pagingOptions.skip)
