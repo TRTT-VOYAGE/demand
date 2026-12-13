@@ -127,11 +127,17 @@ services:
         #    - .:/srv/ever
         #    - root_node_modules:/srv/ever/node_modules
         #    - core_node_modules:/srv/ever/packages/core/node_modules
+        # Outside production (NODE_ENV defaults to development here) the API
+        # signs logins with the repository's development secrets and creates
+        # the first admin as admin@ever.co / admin, so it is published on this
+        # machine only. To reach it from other machines, run it with
+        # NODE_ENV=production, JWT_SECRET, EXPRESS_SESSION_SECRET and
+        # ADMIN_PASSWORD set, and API_PUBLISH_HOST=0.0.0.0.
         ports:
-            - 5500:5500
-            - 2087:2087
-            - 2086:2086
-            - 8443:8443
+            - '${API_PUBLISH_HOST:-127.0.0.1}:5500:5500'
+            - '${API_PUBLISH_HOST:-127.0.0.1}:2087:2087'
+            - '${API_PUBLISH_HOST:-127.0.0.1}:2086:2086'
+            - '${API_PUBLISH_HOST:-127.0.0.1}:8443:8443'
         networks:
             - overlay
 
