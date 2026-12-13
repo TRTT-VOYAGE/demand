@@ -11,8 +11,12 @@ services:
             - MONGO_LOG_DIR=/dev/null
         volumes:
             - mongo_data:/data/db
+        # This MongoDB runs without authentication, so its port is published
+        # on this machine only; the api reaches it over the compose network.
+        # Docker's published ports bypass host firewalls: do not publish this
+        # port on other interfaces.
         ports:
-            - '27017:27017'
+            - '127.0.0.1:27017:27017'
         command: mongod --logpath=/dev/null # --quiet
         networks:
             - overlay
