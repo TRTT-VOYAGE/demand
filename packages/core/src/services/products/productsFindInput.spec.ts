@@ -30,6 +30,33 @@ describe('toProductsFindFilter', () => {
 				[key]: { locale: 'en' },
 			});
 		}
+
+		expect(
+			toProductsFindFilter({
+				image: {
+					locale: 'en',
+					url: 'u',
+					width: 1,
+					height: 2,
+					orientation: 0,
+				},
+			}),
+		).toEqual({
+			image: {
+				locale: 'en',
+				url: 'u',
+				width: 1,
+				height: 2,
+				orientation: 0,
+			},
+		});
+	});
+
+	it('keeps an explicit null as a condition, and drops an omitted field', () => {
+		expect(toProductsFindFilter({ title: null })).toEqual({ title: null });
+		expect(
+			toProductsFindFilter({ title: undefined, details: null }),
+		).toEqual({ details: null });
 	});
 
 	it('accepts an input object GraphQL built without a prototype', () => {
@@ -52,7 +79,7 @@ describe('toProductsFindFilter', () => {
 		}
 	});
 
-	it('refuses a key that would compete with the conditions the service sets', () => {
+	it('refuses any other top-level key, such as those the service sets itself', () => {
 		for (const key of [
 			'_id',
 			'isDeleted',
@@ -66,19 +93,22 @@ describe('toProductsFindFilter', () => {
 		}
 	});
 
-	it('refuses an operator, a dotted path or a nested object inside a field', () => {
-		const values: unknown[] = [
-			{ $regex: '.*' },
-			{ value: { $ne: '' } },
-			{ locale: 'en', $where: 'sleep(1000)' },
-			{ 'value.x': 'y' },
-			'Pizza',
-			['Pizza'],
-			{ value: () => 1 },
-			{ width: Infinity },
+	it('refuses an operator, an undeclared field or a nested object inside a field', () => {
+		const filters: unknown[] = [
+			{ title: { $regex: '.*' } },
+			{ title: { value: { $ne: '' } } },
+			{ title: { locale: 'en', $where: 'sleep(1000)' } },
+			{ title: { 'value.x': 'y' } },
+			{ title: { locale: 'en', value: 'Pizza', _id: 'x' } },
+			{ title: { url: 'u' } },
+			{ image: { value: 'Pizza' } },
+			{ title: 'Pizza' },
+			{ title: ['Pizza'] },
+			{ title: { value: () => 1 } },
+			{ image: { width: Infinity } },
 		];
-		for (const value of values) {
-			expect(() => toProductsFindFilter({ title: value })).toThrow(
+		for (const filter of filters) {
+			expect(() => toProductsFindFilter(filter)).toThrow(
 				'Invalid products filter',
 			);
 		}
@@ -98,6 +128,10 @@ describe('toExistedProductsIds', () => {
 		expect(toExistedProductsIds(undefined)).toEqual([]);
 		expect(toExistedProductsIds(null)).toEqual([]);
 		expect(toExistedProductsIds(['a', 'b'])).toEqual(['a', 'b']);
+	});
+
+	it('keeps null items, which GraphQL [String] allows', () => {
+		expect(toExistedProductsIds([null, 'p1'])).toEqual([null, 'p1']);
 	});
 
 	it('refuses anything else, such as an operator object', () => {
