@@ -41,11 +41,11 @@
 		"@captemulation/get-parameter-names": "^1.4.2",
 		"@ever-platform/common": "workspace:*",
 		"@faker-js/faker": "^10.6.0",
-		"@nestjs/apollo": "^14.2.1",
+		"@nestjs/apollo": "^14.2.2",
 		"@nestjs/common": "^12.6.2",
 		"@nestjs/core": "^12.6.2",
 		"@nestjs/cqrs": "^12.1.3",
-		"@nestjs/graphql": "^14.2.1",
+		"@nestjs/graphql": "^14.2.2",
 		"@nestjs/passport": "^12.0.2",
 		"@nestjs/platform-express": "^12.6.2",
 		"@nestjs/swagger": "^12.1.2",
@@ -92,7 +92,7 @@
 		"typeorm": "^1.1.3",
 		"underscore": "^1.13.8",
 		"uuid": "^14.0.3",
-		"ws": "^8.23.0"
+		"ws": "^8.23.2"
 	},
 	"devDependencies": {
 		"@graphql-tools/load-files": "^8.0.10",

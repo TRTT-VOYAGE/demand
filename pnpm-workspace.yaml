@@ -83,6 +83,11 @@ minimumReleaseAgeExclude:
 patchedDependencies:
   '@nebular/theme@17.0.0': patches/@nebular__theme@17.0.0.patch
 
+# @nestjs/graphql 14.2.2, the newest release, pins ws 8.23.0 exactly. GHSA-rx28-c24h-x234 and
+# GHSA-w7p6-25gg-jppr (remote denial of service) are fixed in 8.23.2.
+overrides:
+  '@nestjs/graphql>ws': ^8.23.2
+
 # Undeclared imports in third-party packages. Without these they resolve whatever version pnpm hoisted
 # (e.g. admin's ionicons 4) instead of the consuming app's own one.
 packageExtensions:
