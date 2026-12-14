@@ -181,6 +181,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@nestjs/graphql>ws': ^8.23.2
+
 packageExtensionsChecksum: sha256-lyWRg7KBlejz46oPQqKVzKWgaIBWhLNi52qiNJd56GE=
 
 patchedDependencies:
@@ -9851,6 +9854,7 @@ packages:
   glob@13.0.7:
     resolution: {integrity: sha512-wfsFgXQ8A3SEI9XGf7Nl3Y9l7ffSrGh7SUCT7vU/2CzYPep9kjxAn1S40F9OPKxAMGCVl7HtNlJhrCJUeUq83g==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@14.0.6:
     resolution: {integrity: sha512-OwXjVP2svY5EyLY75Vek96C8qK43gqrt4xsZ+qSILdnaEiJPXkd62mcfUSNx/TQErQRdu5uM5kF67sfONragKw==}
@@ -15097,18 +15101,6 @@ packages:
       utf-8-validate:
         optional: true
 
-  ws@8.23.0:
-    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
-    engines: {node: '>=10.0.0'}
-    peerDependencies:
-      bufferutil: ^4.0.1
-      utf-8-validate: '>=5.0.2'
-    peerDependenciesMeta:
-      bufferutil:
-        optional: true
-      utf-8-validate:
-        optional: true
-
   ws@8.23.2:
     resolution: {integrity: sha512-k8Zc7HsqpROHbKpQHKLrwhmxCjtQjinQaM0+9KTmMvwl+kKvLKS3DZWvJYcBVcc1bRX0lo9T0zgVwmmclQ9V7g==}
     engines: {node: '>=10.0.0'}
@@ -19416,12 +19408,12 @@ snapshots:
       es-toolkit: 1.53.2
       graphql: 16.15.0
       graphql-tag: 2.12.7(graphql@16.15.0)
-      graphql-ws: 6.4.2(graphql@16.15.0)(ws@8.23.0)
+      graphql-ws: 6.4.2(graphql@16.15.0)(ws@8.23.2)
       normalize-path: 3.0.0
       reflect-metadata: 0.2.2
       tinyglobby: 0.2.17
       tslib: 2.8.1
-      ws: 8.23.0
+      ws: 8.23.2
     optionalDependencies:
       class-transformer: 0.5.1
       class-validator: 0.15.1
@@ -25249,11 +25241,11 @@ snapshots:
     dependencies:
       graphql: 16.15.0
 
-  graphql-ws@6.4.2(graphql@16.15.0)(ws@8.23.0):
+  graphql-ws@6.4.2(graphql@16.15.0)(ws@8.23.2):
     dependencies:
       graphql: 16.15.0
     optionalDependencies:
-      ws: 8.23.0
+      ws: 8.23.2
 
   graphql-ws@6.4.3(graphql@16.15.0)(ws@8.23.2):
     dependencies:
@@ -31187,8 +31179,6 @@ snapshots:
       signal-exit: 4.1.0
 
   ws@7.5.15: {}
-
-  ws@8.23.0: {}
 
   ws@8.23.2: {}
 
